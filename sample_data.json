@@ -1,0 +1,1242 @@
+[
+  {
+    "no": 1,
+    "location": "S1-C.1.1",
+    "part_no": "P11BFLG000192000",
+    "description": "Pad Sweety Max Protection Pants L 192s",
+    "qty_system": 16.0,
+    "bank": "C",
+    "bay": "1",
+    "level": "1"
+  },
+  {
+    "no": 2,
+    "location": "S1-C.1.1",
+    "part_no": "12B9MD0083200002",
+    "description": "Happy Nappy Smart Pants M 8x32s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "1",
+    "level": "1"
+  },
+  {
+    "no": 3,
+    "location": "S1-C.2.1",
+    "part_no": "E6VDXX0900500000",
+    "description": "Softies DuckShape Mask 90x5s",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 4,
+    "location": "S1-C.2.1",
+    "part_no": "18I2LG0044010MY1",
+    "description": "X Huggies Dry Diaper Pants L 4x40+10s Malaysia UP1",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 5,
+    "location": "S1-C.2.1",
+    "part_no": "18I2XL0043208MY1",
+    "description": "X Huggies Dry Diaper Pants XL 4x32+8s Malaysia UP1",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 6,
+    "location": "S1-C.2.1",
+    "part_no": "33S5C10242000002",
+    "description": "Softex Daun Sirih Wing 23Cm 24x20s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 7,
+    "location": "S1-C.2.1",
+    "part_no": "11BFMD0960100000",
+    "description": "Sweety Max Protection Pants M 96x1s",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 8,
+    "location": "S1-C.2.1",
+    "part_no": "33S5C10242000002",
+    "description": "Softex Daun Sirih Wing 23Cm 24x20s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 9,
+    "location": "S1-C.2.1",
+    "part_no": "53P7C80243200000",
+    "description": "Softex Beary Cool PLiner 15Cm 24x32s",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 10,
+    "location": "S1-C.2.1",
+    "part_no": "11BELG0082800003",
+    "description": "Sweety Bronze Pants Dry X-pert L 8x28s UP3",
+    "qty_system": 2.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 11,
+    "location": "S1-C.2.1",
+    "part_no": "11BEMD0083200002",
+    "description": "Sweety Bronze Pants Dry X-pert M 8x32s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 12,
+    "location": "S1-C.2.1",
+    "part_no": "11BEMD0084400003",
+    "description": "Sweety Bronze Pants Dry X-pert M 8x44s UP3",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "2",
+    "level": "1"
+  },
+  {
+    "no": 13,
+    "location": "S1-C.7.1",
+    "part_no": "11BELG0240500003",
+    "description": "Sweety Bronze Pants Dry X-pert L 24x5s UP3",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "7",
+    "level": "1"
+  },
+  {
+    "no": 14,
+    "location": "S1-C.7.1",
+    "part_no": "74D2LG0043000E07",
+    "description": "Confidence Classic Day L 4x30s EC UP7",
+    "qty_system": 6.0,
+    "bank": "C",
+    "bay": "7",
+    "level": "1"
+  },
+  {
+    "no": 15,
+    "location": "S1-C.7.1",
+    "part_no": "P11BFLG000192000",
+    "description": "Pad Sweety Max Protection Pants L 192s",
+    "qty_system": 4.0,
+    "bank": "C",
+    "bay": "7",
+    "level": "1"
+  },
+  {
+    "no": 16,
+    "location": "S1-C.8.1",
+    "part_no": "P11BFLG000192000",
+    "description": "Pad Sweety Max Protection Pants L 192s",
+    "qty_system": 16.0,
+    "bank": "C",
+    "bay": "8",
+    "level": "1"
+  },
+  {
+    "no": 17,
+    "location": "S1-C.9.1",
+    "part_no": "11BFLG0065400000",
+    "description": "Sweety Max Protection Pants L 6x54s",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "9",
+    "level": "1"
+  },
+  {
+    "no": 18,
+    "location": "S1-C.9.1",
+    "part_no": "11B5XL0082400005",
+    "description": "Sweety Silver Pants XL 8x24s UP5",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "9",
+    "level": "1"
+  },
+  {
+    "no": 19,
+    "location": "S1-C.9.1",
+    "part_no": "84E5LG0600100030",
+    "description": "Confidence Pants Tipis Pas L 60x1s P",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "9",
+    "level": "1"
+  },
+  {
+    "no": 20,
+    "location": "S1-C.9.1",
+    "part_no": "11BDLG0032800E00",
+    "description": "Sweety Gold Pants Tidur L 3x28s EC",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "9",
+    "level": "1"
+  },
+  {
+    "no": 21,
+    "location": "S1-C.11.1",
+    "part_no": "11BESM0083800003",
+    "description": "Sweety Bronze Pants Dry X-pert S 8x38s UP3",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "11",
+    "level": "1"
+  },
+  {
+    "no": 22,
+    "location": "S1-C.11.1",
+    "part_no": "21O5NB0044600020",
+    "description": "Sweety Skin Premium Tape NB 4x46s OEM I",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "11",
+    "level": "1"
+  },
+  {
+    "no": 23,
+    "location": "S1-C.11.1",
+    "part_no": "11BFLG0960100000",
+    "description": "Sweety Max Protection Pants L 96x1s",
+    "qty_system": 2.0,
+    "bank": "C",
+    "bay": "11",
+    "level": "1"
+  },
+  {
+    "no": 24,
+    "location": "S1-C.11.1",
+    "part_no": "11BELG0083800003",
+    "description": "Sweety Bronze Pants Dry X-pert L 8x38s UP3",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "11",
+    "level": "1"
+  },
+  {
+    "no": 25,
+    "location": "S1-C.11.1",
+    "part_no": "12B9LG0082800002",
+    "description": "Happy Nappy Smart Pants L 8x28s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "11",
+    "level": "1"
+  },
+  {
+    "no": 26,
+    "location": "S1-C.15.1",
+    "part_no": "11BFMD0083200000",
+    "description": "Sweety Max Protection Pants M 8x32s",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "15",
+    "level": "1"
+  },
+  {
+    "no": 27,
+    "location": "S1-C.15.1",
+    "part_no": "33SAC50201800002",
+    "description": "Softex Daun Sirih 36Cm 20x18s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "15",
+    "level": "1"
+  },
+  {
+    "no": 28,
+    "location": "S1-C.16.1",
+    "part_no": "11BFXL0960100000",
+    "description": "Sweety Max Protection Pants XL 96x1s",
+    "qty_system": 11.0,
+    "bank": "C",
+    "bay": "16",
+    "level": "1"
+  },
+  {
+    "no": 29,
+    "location": "S1-C.18.1",
+    "part_no": "P11BFXL000192000",
+    "description": "Pad Sweety Max Protection Pants XL 192s",
+    "qty_system": 3.0,
+    "bank": "C",
+    "bay": "18",
+    "level": "1"
+  },
+  {
+    "no": 30,
+    "location": "S1-C.19.1",
+    "part_no": "P84E5LG000060030",
+    "description": "Pad Confidence Pants Tipis Pas L 60s P",
+    "qty_system": 25.0,
+    "bank": "C",
+    "bay": "19",
+    "level": "1"
+  },
+  {
+    "no": 31,
+    "location": "S1-C.22.1",
+    "part_no": "11B5MD0066000005",
+    "description": "Sweety Silver Pants M 6x60s UP5",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "22",
+    "level": "1"
+  },
+  {
+    "no": 32,
+    "location": "S1-C.22.1",
+    "part_no": "12B9XL0064200002",
+    "description": "Happy Nappy Smart Pants XL 6x42s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "22",
+    "level": "1"
+  },
+  {
+    "no": 33,
+    "location": "S1-C.22.1",
+    "part_no": "74D1XL0081500007",
+    "description": "Confidence Premium Night XL 8x15s UP7",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "22",
+    "level": "1"
+  },
+  {
+    "no": 34,
+    "location": "S1-C.22.1",
+    "part_no": "11BEDX0162003003",
+    "description": "Sweety Bronze Pants Dry X-pert XXL 16x20+3s UP3",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "22",
+    "level": "1"
+  },
+  {
+    "no": 35,
+    "location": "S1-C.22.1",
+    "part_no": "11BELG0082800002",
+    "description": "Sweety Bronze Pants Dry X-pert L 8x28s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "22",
+    "level": "1"
+  },
+  {
+    "no": 36,
+    "location": "S1-C.22.1",
+    "part_no": "11BEMD0084400002",
+    "description": "Sweety Bronze Pants Dry X-pert M 8x44s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "22",
+    "level": "1"
+  },
+  {
+    "no": 37,
+    "location": "S1-C.23.1",
+    "part_no": "33SIC14000200040",
+    "description": "Softex Gravity Wing 23Cm 400x2s Spl",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "23",
+    "level": "1"
+  },
+  {
+    "no": 38,
+    "location": "S1-C.23.1",
+    "part_no": "33SGC14000200040",
+    "description": "Softex Beary Cool Wing 23Cm 400x2s Spl",
+    "qty_system": 2.0,
+    "bank": "C",
+    "bay": "23",
+    "level": "1"
+  },
+  {
+    "no": 39,
+    "location": "S1-C.23.1",
+    "part_no": "22O4MD0083800000",
+    "description": "Happy Nappy Diaper M 8x38s",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "23",
+    "level": "1"
+  },
+  {
+    "no": 40,
+    "location": "S1-C.26.1",
+    "part_no": "11BFMD0066000000",
+    "description": "Sweety Max Protection Pants M 6x60s",
+    "qty_system": 3.0,
+    "bank": "C",
+    "bay": "26",
+    "level": "1"
+  },
+  {
+    "no": 41,
+    "location": "S1-C.27.1",
+    "part_no": "11BEXL0083200002",
+    "description": "Sweety Bronze Pants Dry X-pert XL 8x32s UP2",
+    "qty_system": 9.0,
+    "bank": "C",
+    "bay": "27",
+    "level": "1"
+  },
+  {
+    "no": 42,
+    "location": "S1-C.28.1",
+    "part_no": "11B5XL0083200005",
+    "description": "Sweety Silver Pants XL 8x32s UP5",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "28",
+    "level": "1"
+  },
+  {
+    "no": 43,
+    "location": "S1-C.28.1",
+    "part_no": "11B5XL0083200005",
+    "description": "Sweety Silver Pants XL 8x32s UP5",
+    "qty_system": 14.0,
+    "bank": "C",
+    "bay": "28",
+    "level": "1"
+  },
+  {
+    "no": 44,
+    "location": "S1-C.29.1",
+    "part_no": "11B5XL0083200005",
+    "description": "Sweety Silver Pants XL 8x32s UP5",
+    "qty_system": 10.0,
+    "bank": "C",
+    "bay": "29",
+    "level": "1"
+  },
+  {
+    "no": 45,
+    "location": "S1-C.30.1",
+    "part_no": "11BEXL0082400002",
+    "description": "Sweety Bronze Pants Dry X-pert XL 8x24s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "30",
+    "level": "1"
+  },
+  {
+    "no": 46,
+    "location": "S1-C.30.1",
+    "part_no": "74D1MD0081500004",
+    "description": "Confidence Premium Night M 8x15s UP4",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "30",
+    "level": "1"
+  },
+  {
+    "no": 47,
+    "location": "S1-C.30.1",
+    "part_no": "74D1MD0081500004",
+    "description": "Confidence Premium Night M 8x15s UP4",
+    "qty_system": 2.0,
+    "bank": "C",
+    "bay": "30",
+    "level": "1"
+  },
+  {
+    "no": 48,
+    "location": "S1-C.30.1",
+    "part_no": "74D1MD0081500004",
+    "description": "Confidence Premium Night M 8x15s UP4",
+    "qty_system": 2.0,
+    "bank": "C",
+    "bay": "30",
+    "level": "1"
+  },
+  {
+    "no": 49,
+    "location": "S1-C.30.1",
+    "part_no": "84E5LG0031600E00",
+    "description": "Confidence Pants Tipis Pas L 3x16s EC",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "30",
+    "level": "1"
+  },
+  {
+    "no": 50,
+    "location": "S1-C.31.1",
+    "part_no": "P11BFXL000192000",
+    "description": "Pad Sweety Max Protection Pants XL 192s",
+    "qty_system": 16.0,
+    "bank": "C",
+    "bay": "31",
+    "level": "1"
+  },
+  {
+    "no": 51,
+    "location": "S1-C.31.1",
+    "part_no": "P11BFXL000192000",
+    "description": "Pad Sweety Max Protection Pants XL 192s",
+    "qty_system": 16.0,
+    "bank": "C",
+    "bay": "31",
+    "level": "1"
+  },
+  {
+    "no": 52,
+    "location": "S1-C.33.1",
+    "part_no": "11B5MD0066000005",
+    "description": "Sweety Silver Pants M 6x60s UP5",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 53,
+    "location": "S1-C.33.1",
+    "part_no": "84E5XL0080600001",
+    "description": "Confidence Pants Tipis Pas XL 8x6s UP1",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 54,
+    "location": "S1-C.33.1",
+    "part_no": "11BFXL0082400000",
+    "description": "Sweety Max Protection Pants XL 8x24s",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 55,
+    "location": "S1-C.33.1",
+    "part_no": "12B9LG0064600002",
+    "description": "Happy Nappy Smart Pants L 6x46s UP2",
+    "qty_system": 2.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 56,
+    "location": "S1-C.33.1",
+    "part_no": "53P2XX0602000002",
+    "description": "Softex Daun Sirih PLiner 60x20s UP2",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 57,
+    "location": "S1-C.33.1",
+    "part_no": "53P7C80602000000",
+    "description": "Softex Beary Cool PLiner 15Cm 60x20s",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 58,
+    "location": "S1-C.33.1",
+    "part_no": "84E6XL0080600007",
+    "description": "Confidence Pants Extra Serap XL 8x6s UP7",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 59,
+    "location": "S1-C.33.1",
+    "part_no": "84E7MD0062000000",
+    "description": "Confidence Pants Daily Fresh M 6x20s",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 60,
+    "location": "S1-C.33.1",
+    "part_no": "11BELG0064200003",
+    "description": "Sweety Bronze Pants Dry X-pert L 6x42s UP3",
+    "qty_system": 2.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 61,
+    "location": "S1-C.33.1",
+    "part_no": "11BEXL0063800003",
+    "description": "Sweety Bronze Pants Dry X-pert XL 6x38s UP3",
+    "qty_system": 1.0,
+    "bank": "C",
+    "bay": "33",
+    "level": "1"
+  },
+  {
+    "no": 62,
+    "location": "S1-D.1.1",
+    "part_no": "11B5XL0032400E05",
+    "description": "Sweety Silver Pants XL 3x24s EC UP5",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "1",
+    "level": "1"
+  },
+  {
+    "no": 63,
+    "location": "S1-D.1.1",
+    "part_no": "11BEMD0162000002",
+    "description": "Sweety Bronze Pants Dry X-pert M 16x20s UP2",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "1",
+    "level": "1"
+  },
+  {
+    "no": 64,
+    "location": "S1-D.4.1",
+    "part_no": "21O3MD0162200002",
+    "description": "Sweety Bronze Comfort M 16x22s UP2",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "4",
+    "level": "1"
+  },
+  {
+    "no": 65,
+    "location": "S1-D.4.1",
+    "part_no": "11B5LG0161800005",
+    "description": "Sweety Silver Pants L 16x18s UP5",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "4",
+    "level": "1"
+  },
+  {
+    "no": 66,
+    "location": "S1-D.4.1",
+    "part_no": "11B5LG0161800005",
+    "description": "Sweety Silver Pants L 16x18s UP5",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "4",
+    "level": "1"
+  },
+  {
+    "no": 67,
+    "location": "S1-D.4.1",
+    "part_no": "11B5SM0161802004",
+    "description": "Sweety Silver Pants S 16x18+2s UP4",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "4",
+    "level": "1"
+  },
+  {
+    "no": 68,
+    "location": "S1-D.4.1",
+    "part_no": "84E6LG0061600001",
+    "description": "Confidence Pants Extra Serap L 6x16s UP1",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "4",
+    "level": "1"
+  },
+  {
+    "no": 69,
+    "location": "S1-D.6.1",
+    "part_no": "74D2XL0043000E01",
+    "description": "Confidence Classic Day XL 4x30s EC UP1",
+    "qty_system": 4.0,
+    "bank": "D",
+    "bay": "6",
+    "level": "1"
+  },
+  {
+    "no": 70,
+    "location": "S1-D.6.1",
+    "part_no": "84E5LG0031600E00",
+    "description": "Confidence Pants Tipis Pas L 3x16s EC",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "6",
+    "level": "1"
+  },
+  {
+    "no": 71,
+    "location": "S1-D.6.1",
+    "part_no": "11BELG0064200002",
+    "description": "Sweety Bronze Pants Dry X-pert L 6x42s UP2",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "6",
+    "level": "1"
+  },
+  {
+    "no": 72,
+    "location": "S1-D.7.1",
+    "part_no": "11BEXL0082400002",
+    "description": "Sweety Bronze Pants Dry X-pert XL 8x24s UP2",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "7",
+    "level": "1"
+  },
+  {
+    "no": 73,
+    "location": "S1-D.8.1",
+    "part_no": "74D2XL0043000E01",
+    "description": "Confidence Classic Day XL 4x30s EC UP1",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "8",
+    "level": "1"
+  },
+  {
+    "no": 74,
+    "location": "S1-D.8.1",
+    "part_no": "11B5DX1440100006",
+    "description": "Sweety Silver Pants XXL 144x1s UP6",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "8",
+    "level": "1"
+  },
+  {
+    "no": 75,
+    "location": "S1-D.9.1",
+    "part_no": "11BBMD0044600020",
+    "description": "Sweety Skin Premium Pants M 4x46s OEM I",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "9",
+    "level": "1"
+  },
+  {
+    "no": 76,
+    "location": "S1-D.10.1",
+    "part_no": "11B5XL0161800005",
+    "description": "Sweety Silver Pants XL 16x18s UP5",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "10",
+    "level": "1"
+  },
+  {
+    "no": 77,
+    "location": "S1-D.10.1",
+    "part_no": "11B5LG0161800005",
+    "description": "Sweety Silver Pants L 16x18s UP5",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "10",
+    "level": "1"
+  },
+  {
+    "no": 78,
+    "location": "S1-D.10.1",
+    "part_no": "84E5LG0031600E00",
+    "description": "Confidence Pants Tipis Pas L 3x16s EC",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "10",
+    "level": "1"
+  },
+  {
+    "no": 79,
+    "location": "S1-D.10.1",
+    "part_no": "18I2MD0045008MY0",
+    "description": "X Huggies Dry Diaper Pants M 4x50+8s Malaysia",
+    "qty_system": 6.0,
+    "bank": "D",
+    "bay": "10",
+    "level": "1"
+  },
+  {
+    "no": 80,
+    "location": "S1-D.14.1",
+    "part_no": "21O3NS0084400004",
+    "description": "Sweety Bronze Comfort NB-S 8x44s UP4",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "14",
+    "level": "1"
+  },
+  {
+    "no": 81,
+    "location": "S1-D.17.1",
+    "part_no": "11BESM0065600002",
+    "description": "Sweety Bronze Pants Dry X-pert S 6x56s UP2",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "17",
+    "level": "1"
+  },
+  {
+    "no": 82,
+    "location": "S1-D.17.1",
+    "part_no": "11B5MD0084600005",
+    "description": "Sweety Silver Pants M 8x46s UP5",
+    "qty_system": 6.0,
+    "bank": "D",
+    "bay": "17",
+    "level": "1"
+  },
+  {
+    "no": 83,
+    "location": "S1-D.19.1",
+    "part_no": "21O3NS0084400004",
+    "description": "Sweety Bronze Comfort NB-S 8x44s UP4",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "19",
+    "level": "1"
+  },
+  {
+    "no": 84,
+    "location": "S1-D.19.1",
+    "part_no": "11B5MD0161800005",
+    "description": "Sweety Silver Pants M 16x18s UP5",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "19",
+    "level": "1"
+  },
+  {
+    "no": 85,
+    "location": "S1-D.19.1",
+    "part_no": "11B5XL0161800005",
+    "description": "Sweety Silver Pants XL 16x18s UP5",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "19",
+    "level": "1"
+  },
+  {
+    "no": 86,
+    "location": "S1-D.19.1",
+    "part_no": "11B5LG0065400005",
+    "description": "Sweety Silver Pants L 6x54s UP5",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "19",
+    "level": "1"
+  },
+  {
+    "no": 87,
+    "location": "S1-D.19.1",
+    "part_no": "11BEXL1200100004",
+    "description": "Sweety Bronze Pants Dry X-pert XL 120x1s UP4",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "19",
+    "level": "1"
+  },
+  {
+    "no": 88,
+    "location": "S1-D.19.1",
+    "part_no": "11B5LG0082800005",
+    "description": "Sweety Silver Pants L 8x28s UP5",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "19",
+    "level": "1"
+  },
+  {
+    "no": 89,
+    "location": "S1-D.19.1",
+    "part_no": "21O3NS0084400004",
+    "description": "Sweety Bronze Comfort NB-S 8x44s UP4",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "19",
+    "level": "1"
+  },
+  {
+    "no": 90,
+    "location": "S1-D.19.1",
+    "part_no": "21O3NS0084400004",
+    "description": "Sweety Bronze Comfort NB-S 8x44s UP4",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "19",
+    "level": "1"
+  },
+  {
+    "no": 91,
+    "location": "S1-D.21.2",
+    "part_no": "33S5C12400200000",
+    "description": "Softex Daun Sirih Wing 23Cm 240x2s",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "21",
+    "level": "2"
+  },
+  {
+    "no": 92,
+    "location": "S1-D.21.2",
+    "part_no": "33SAC60480801001",
+    "description": "Softex Daun Sirih 29Cm 48x8+1s UP1",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "21",
+    "level": "2"
+  },
+  {
+    "no": 93,
+    "location": "S1-D.21.2",
+    "part_no": "33S2C40301000000",
+    "description": "Softex Maternity 45Cm 30x10s",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "21",
+    "level": "2"
+  },
+  {
+    "no": 94,
+    "location": "S1-D.21.2",
+    "part_no": "33S5C10481000000",
+    "description": "Softex Daun Sirih Wing 23Cm 48x10s",
+    "qty_system": 4.0,
+    "bank": "D",
+    "bay": "21",
+    "level": "2"
+  },
+  {
+    "no": 95,
+    "location": "S1-D.21.2",
+    "part_no": "43S1ML0160500020",
+    "description": "Softex Celana Menstruasi M-L 16x5s OEM I",
+    "qty_system": 3.0,
+    "bank": "D",
+    "bay": "21",
+    "level": "2"
+  },
+  {
+    "no": 96,
+    "location": "S1-D.21.2",
+    "part_no": "33S5C10203000001",
+    "description": "Softex Daun Sirih Wing 23Cm 20x30s UP1",
+    "qty_system": 4.0,
+    "bank": "D",
+    "bay": "21",
+    "level": "2"
+  },
+  {
+    "no": 97,
+    "location": "S1-D.24.1",
+    "part_no": "11BEMD1200100005",
+    "description": "Sweety Bronze Pants Dry X-pert M 120x1s UP5",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "24",
+    "level": "1"
+  },
+  {
+    "no": 98,
+    "location": "S1-D.25.1",
+    "part_no": "11BEXL0082400002",
+    "description": "Sweety Bronze Pants Dry X-pert XL 8x24s UP2",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "25",
+    "level": "1"
+  },
+  {
+    "no": 99,
+    "location": "S1-D.26.1",
+    "part_no": "84E5XL0061200001",
+    "description": "Confidence Pants Tipis Pas XL 6x12s UP1",
+    "qty_system": 3.0,
+    "bank": "D",
+    "bay": "26",
+    "level": "1"
+  },
+  {
+    "no": 100,
+    "location": "S1-D.26.1",
+    "part_no": "84E5LG0061600000",
+    "description": "Confidence Pants Tipis Pas L 6x16s",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "26",
+    "level": "1"
+  },
+  {
+    "no": 101,
+    "location": "S1-D.27.1",
+    "part_no": "11B5DX0063200005",
+    "description": "Sweety Silver Pants XXL 6x32s UP5",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "27",
+    "level": "1"
+  },
+  {
+    "no": 102,
+    "location": "S1-D.27.1",
+    "part_no": "84E5MD0032000E01",
+    "description": "Confidence Pants Tipis Pas M 3x20s EC UP1",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "27",
+    "level": "1"
+  },
+  {
+    "no": 103,
+    "location": "S1-D.27.1",
+    "part_no": "21O3NS0084400004",
+    "description": "Sweety Bronze Comfort NB-S 8x44s UP4",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "27",
+    "level": "1"
+  },
+  {
+    "no": 104,
+    "location": "S1-D.27.1",
+    "part_no": "21O3NS0084400004",
+    "description": "Sweety Bronze Comfort NB-S 8x44s UP4",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "27",
+    "level": "1"
+  },
+  {
+    "no": 105,
+    "location": "S1-D.27.1",
+    "part_no": "74D2MD0081500003",
+    "description": "Confidence Classic Day M 8x15s UP3",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "27",
+    "level": "1"
+  },
+  {
+    "no": 106,
+    "location": "S1-D.29.1",
+    "part_no": "11B5XL0083200005",
+    "description": "Sweety Silver Pants XL 8x32s UP5",
+    "qty_system": 4.0,
+    "bank": "D",
+    "bay": "29",
+    "level": "1"
+  },
+  {
+    "no": 107,
+    "location": "S1-D.29.1",
+    "part_no": "11B5XL0064200005",
+    "description": "Sweety Silver Pants XL 6x42s UP5",
+    "qty_system": 8.0,
+    "bank": "D",
+    "bay": "29",
+    "level": "1"
+  },
+  {
+    "no": 108,
+    "location": "S1-D.30.1",
+    "part_no": "18I2MD0045008MY2",
+    "description": "X Huggies Dry Diaper Pants M 4x50+8s Malaysia UP2",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "30",
+    "level": "1"
+  },
+  {
+    "no": 109,
+    "location": "S1-D.31.2",
+    "part_no": "74D2LG0120700004",
+    "description": "Confidence Classic Day L 12x7s UP4",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "31",
+    "level": "2"
+  },
+  {
+    "no": 110,
+    "location": "S1-D.31.2",
+    "part_no": "11BELG0064200002",
+    "description": "Sweety Bronze Pants Dry X-pert L 6x42s UP2",
+    "qty_system": 3.0,
+    "bank": "D",
+    "bay": "31",
+    "level": "2"
+  },
+  {
+    "no": 111,
+    "location": "S1-D.36.1",
+    "part_no": "11B5LG0082800005",
+    "description": "Sweety Silver Pants L 8x28s UP5",
+    "qty_system": 3.0,
+    "bank": "D",
+    "bay": "36",
+    "level": "1"
+  },
+  {
+    "no": 112,
+    "location": "S1-D.36.1",
+    "part_no": "11B5XL0240601005",
+    "description": "Sweety Silver Pants XL 24x6+1s UP5",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "36",
+    "level": "1"
+  },
+  {
+    "no": 113,
+    "location": "S1-D.37.1",
+    "part_no": "74D3MD0043000E01",
+    "description": "Confidence Classic Night M 4x30s EC UP1",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "37",
+    "level": "1"
+  },
+  {
+    "no": 114,
+    "location": "S1-D.38.1",
+    "part_no": "84E5XL0061200000",
+    "description": "Confidence Pants Tipis Pas XL 6x12s",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "38",
+    "level": "1"
+  },
+  {
+    "no": 115,
+    "location": "S1-D.38.1",
+    "part_no": "11B5SM0083600003",
+    "description": "Sweety Silver Pants S 8x36s UP3",
+    "qty_system": 7.0,
+    "bank": "D",
+    "bay": "38",
+    "level": "1"
+  },
+  {
+    "no": 116,
+    "location": "S1-D.38.2",
+    "part_no": "11BEMD0240500003",
+    "description": "Sweety Bronze Pants Dry X-pert M 24x5s UP3",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "38",
+    "level": "2"
+  },
+  {
+    "no": 117,
+    "location": "S1-D.38.2",
+    "part_no": "74D2XL0043000E01",
+    "description": "Confidence Classic Day XL 4x30s EC UP1",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "38",
+    "level": "2"
+  },
+  {
+    "no": 118,
+    "location": "S1-D.38.2",
+    "part_no": "84E5MD0480100001",
+    "description": "Confidence Pants Tipis Pas M 48x1s UP1",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "38",
+    "level": "2"
+  },
+  {
+    "no": 119,
+    "location": "S1-D.38.2",
+    "part_no": "74D2LG0043000E02",
+    "description": "Confidence Classic Day L 4x30s EC UP2",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "38",
+    "level": "2"
+  },
+  {
+    "no": 120,
+    "location": "S1-D.39.2",
+    "part_no": "11BEMD0064800002",
+    "description": "Sweety Bronze Pants Dry X-pert M 6x48s UP2",
+    "qty_system": 1.0,
+    "bank": "D",
+    "bay": "39",
+    "level": "2"
+  },
+  {
+    "no": 121,
+    "location": "S1-D.39.2",
+    "part_no": "21O2NS0162000003",
+    "description": "Sweety Silver Comfort NB-S 16x20s UP3",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "39",
+    "level": "2"
+  },
+  {
+    "no": 122,
+    "location": "S1-D.40.1",
+    "part_no": "11BESM1200100003",
+    "description": "Sweety Bronze Pants Dry X-pert S 120x1s UP3",
+    "qty_system": 7.0,
+    "bank": "D",
+    "bay": "40",
+    "level": "1"
+  },
+  {
+    "no": 123,
+    "location": "S1-D.41.1",
+    "part_no": "74D3MD0120800005",
+    "description": "Confidence Classic Night M 12x8s UP5",
+    "qty_system": 2.0,
+    "bank": "D",
+    "bay": "41",
+    "level": "1"
+  },
+  {
+    "no": 124,
+    "location": "S1-D.41.1",
+    "part_no": "74D3MD0120800005",
+    "description": "Confidence Classic Night M 12x8s UP5",
+    "qty_system": 4.0,
+    "bank": "D",
+    "bay": "41",
+    "level": "1"
+  }
+]

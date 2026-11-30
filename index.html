@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock Opname</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+  <div class="login-card"><div class="brand-mark">SO</div><h1>Stock Opname</h1><p class="muted">Warehouse Inventory Control</p>
+    <label>Email</label><input id="email" type="email" placeholder="nama@email.com">
+    <label>Password</label><input id="password" type="password" placeholder="Password">
+    <button id="loginBtn" class="primary full">Masuk</button>
+    <div id="loginMsg" class="message"></div>
+    <p class="hint">Akun dibuat melalui Supabase Authentication oleh Admin.</p>
+  </div>
+</div>
+<div id="appView" class="app hidden">
+  <aside class="sidebar"><div class="brand"><span class="brand-mark small">SO</span><div><b>STOCK OPNAME</b><small>Inventory Control</small></div></div>
+    <nav><button class="nav active" data-page="dashboard">▦ Dashboard</button><button class="nav" data-page="work">▤ Data Counting</button><button class="nav admin-only" data-page="verification">✓ Verification</button><button class="nav admin-only" data-page="import">⇧ Import Excel</button></nav>
+    <div class="side-bottom"><div id="userLabel"></div><button id="logoutBtn" class="ghost full">Keluar</button></div>
+  </aside>
+  <main class="main"><header><div><div class="eyebrow">WAREHOUSE / INVENTORY</div><h2 id="pageTitle">Dashboard</h2></div><div class="user-chip" id="roleLabel">MEMBER</div></header>
+    <section id="dashboardPage" class="page">
+      <div class="stats">
+        <div class="stat"><span>Total SKU</span><strong id="totalSku">0</strong><small>Item terdaftar</small></div>
+        <div class="stat"><span>Counted</span><strong id="countedSku">0</strong><small>SKU sudah dihitung</small></div>
+        <div class="stat"><span>Valid</span><strong id="validSku">0</strong><small>Sesuai Qty System</small></div>
+        <div class="stat"><span>Verification</span><strong id="verifySku">0</strong><small>Perlu pemeriksaan</small></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h3>Counting Progress</h3><p>Progress berdasarkan jumlah SKU yang sudah dihitung</p></div><b id="progressText">0%</b></div><div class="progress"><i id="progressBar"></i></div></div>
+      <div class="two-col">
+        <div class="panel"><div class="panel-head"><h3>Progress per Rack / Location</h3></div><div class="table-wrap"><table><thead><tr><th>Rack</th><th>Total SKU</th><th>Counted</th><th>Progress</th></tr></thead><tbody id="rackRows"></tbody></table></div></div>
+        <div class="panel admin-only"><div class="panel-head"><h3>Qty System vs Qty Count</h3></div><div class="qty-summary"><div><span>Qty System</span><b id="systemTotal">0</b></div><div><span>Qty Count</span><b id="countTotal">0</b></div><div><span>Variance</span><b id="varianceTotal">0</b></div></div><p class="hint">Total Qty Count dihitung dari hasil counting terbaru setiap SKU.</p></div>
+      </div>
+      <div class="panel"><div class="panel-head"><h3>Progress per SKU</h3><div class="inline-filters"><select id="dashBank"><option value="">All Bank</option></select><select id="dashLevel"><option value="">All Level</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Location</th><th>SKU</th><th>Description</th><th>Bank</th><th>Bay</th><th>Level</th><th>Status</th></tr></thead><tbody id="dashboardRows"></tbody></table></div></div>
+    </section>
+    <section id="workPage" class="page hidden">
+      <div class="panel"><div class="panel-head"><div><h3>Data Counting</h3><p>Filter lokasi, kemudian input hasil fisik barang.</p></div></div>
+        <div class="filters"><select id="fBank"><option value="">All Bank</option></select><select id="fBay"><option value="">All Bay</option></select><select id="fLevel"><option value="">All Level</option></select><input id="fRack" placeholder="Cari Rack / Location"><input id="fSku" placeholder="Cari SKU / Description"><select id="fStatus"><option value="">All Status</option><option value="not_counted">Not Counted</option><option value="submitted">Submitted</option><option value="not_valid">Not Valid</option><option value="approved">Approved</option><option value="recount">Recount</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Location</th><th>SKU</th><th>Description</th><th>Bank</th><th>Bay</th><th>Level</th><th class="admin-only">Qty System</th><th>Qty Count</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="workRows"></tbody></table></div>
+      </div>
+    </section>
+    <section id="verificationPage" class="page hidden admin-only"><div class="panel"><div class="panel-head"><div><h3>Verification Queue</h3><p>Periksa perbedaan Qty System dan Qty Count.</p></div><select id="verifyFilter"><option value="">All Status</option><option value="not_valid">Not Valid</option><option value="submitted">Submitted</option><option value="under_verification">Under Verification</option><option value="recount">Recount</option><option value="approved">Approved</option></select></div><div class="table-wrap"><table><thead><tr><th>Member</th><th>Location</th><th>SKU</th><th>Qty System</th><th>Qty Count</th><th>Variance</th><th>Status</th><th>Admin Note</th><th>Aksi</th></tr></thead><tbody id="verifyRows"></tbody></table></div></div></section>
+    <section id="importPage" class="page hidden admin-only"><div class="panel import-panel"><h3>Import Data Excel</h3><p>Upload file .xlsx sesuai format SAMPLE SO. Import akan memperbarui daftar SKU dan Qty System.</p><div class="upload"><input type="file" id="excelFile" accept=".xlsx,.xls"><button id="importBtn" class="primary">Import Excel</button></div><div id="importMsg" class="message"></div><div class="callout">Kolom wajib: LOCATION, PART_NO, DESCRIPTION, QTY SYSTEM, Bank, Bay, level. Data counting yang sudah ada tidak otomatis dihapus.</div></div></section>
+  </main>
+</div>
+<dialog id="countDialog"><form method="dialog" id="countForm"><div class="dialog-head"><h3>Input Qty Count</h3><button class="x" value="cancel">×</button></div><p id="countItem" class="muted"></p><label>Qty Count Aktual</label><input id="qtyInput" type="number" min="0" step="any" required><label>Catatan (opsional)</label><textarea id="countNote" rows="3" placeholder="Contoh: barang rusak / lokasi kosong"></textarea><input type="hidden" id="countItemId"><div class="dialog-actions"><button class="ghost" value="cancel">Batal</button><button id="saveCount" class="primary" value="default">Submit Counting</button></div></form></dialog>
+<div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
