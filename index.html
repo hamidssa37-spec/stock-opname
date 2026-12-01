@@ -1,51 +1,1061 @@
+
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stock Opname</title><link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+
+  <title>Stock Opname</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- SUPABASE LIBRARY -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    crossorigin="anonymous">
+  </script>
+
+  <!-- EXCEL LIBRARY -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"
+    crossorigin="anonymous">
+  </script>
+
+  <style>
+    /* MASTER SKU */
+    .master-sku-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .master-sku-count {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #e8eef8;
+      color: #17365d;
+      font-weight: 700;
+    }
+
+    .master-sku-search {
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .master-sku-table {
+      max-height: 450px;
+      overflow: auto;
+    }
+
+    .master-sku-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .master-sku-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #edf1f7;
+    }
+
+    .master-sku-empty {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+    }
+
+    /* PROGRESS PER SKU */
+    .sku-progress-panel {
+      margin-top: 20px;
+    }
+
+    .sku-progress-stats {
+      margin-top: 18px;
+      margin-bottom: 20px;
+    }
+
+    .sku-progress-overall {
+      margin-top: 10px;
+    }
+
+    .sku-progress-detail {
+      margin-top: 20px;
+    }
+
+    .sku-progress-detail.hidden {
+      display: none;
+    }
+
+    .sku-progress-button {
+      margin-top: 16px;
+    }
+
+    .sku-progress-description {
+      color: var(--muted, #64748b);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 700px) {
+      .sku-progress-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div id="loginView" class="login-wrap">
-  <div class="login-card"><div class="brand-mark">SO</div><h1>Stock Opname</h1><p class="muted">Warehouse Inventory Control</p>
-    <label>Email</label><input id="email" type="email" placeholder="nama@email.com">
-    <label>Password</label><input id="password" type="password" placeholder="Password">
-    <button id="loginBtn" class="primary full">Masuk</button>
-    <div id="loginMsg" class="message"></div>
-    <p class="hint">Akun dibuat melalui Supabase Authentication oleh Admin.</p>
+
+  <!-- LOGIN -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark">SO</div>
+
+      <h1>Stock Opname</h1>
+      <p class="muted">Warehouse Inventory Control</p>
+
+      <label for="email">Email / USER NAME</label>
+      <input
+        id="email"
+        type="text"
+        placeholder="Masukkan email atau username"
+        autocomplete="username"
+      >
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+      >
+
+      <button id="loginBtn" class="primary full" type="button">
+        Masuk
+      </button>
+
+      <div id="loginMsg" class="message"></div>
+
+      <p class="hint">
+        Login menggunakan email atau USER NAME dan password
+        yang diberikan Admin.
+      </p>
+    </div>
   </div>
-</div>
-<div id="appView" class="app hidden">
-  <aside class="sidebar"><div class="brand"><span class="brand-mark small">SO</span><div><b>STOCK OPNAME</b><small>Inventory Control</small></div></div>
-    <nav><button class="nav active" data-page="dashboard">▦ Dashboard</button><button class="nav" data-page="work">▤ Data Counting</button><button class="nav admin-only" data-page="verification">✓ Verification</button><button class="nav admin-only" data-page="import">⇧ Import Excel</button></nav>
-    <div class="side-bottom"><div id="userLabel"></div><button id="logoutBtn" class="ghost full">Keluar</button></div>
-  </aside>
-  <main class="main"><header><div><div class="eyebrow">WAREHOUSE / INVENTORY</div><h2 id="pageTitle">Dashboard</h2></div><div class="user-chip" id="roleLabel">MEMBER</div></header>
-    <section id="dashboardPage" class="page">
-      <div class="stats">
-        <div class="stat"><span>Total SKU</span><strong id="totalSku">0</strong><small>Item terdaftar</small></div>
-        <div class="stat"><span>Counted</span><strong id="countedSku">0</strong><small>SKU sudah dihitung</small></div>
-        <div class="stat"><span>Valid</span><strong id="validSku">0</strong><small>Sesuai Qty System</small></div>
-        <div class="stat"><span>Verification</span><strong id="verifySku">0</strong><small>Perlu pemeriksaan</small></div>
+
+  <!-- APPLICATION -->
+  <div id="appView" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <span class="brand-mark small">SO</span>
+
+        <div>
+          <b>STOCK OPNAME</b>
+          <small>Inventory Control</small>
+        </div>
       </div>
-      <div class="panel"><div class="panel-head"><div><h3>Counting Progress</h3><p>Progress berdasarkan jumlah SKU yang sudah dihitung</p></div><b id="progressText">0%</b></div><div class="progress"><i id="progressBar"></i></div></div>
-      <div class="two-col">
-        <div class="panel"><div class="panel-head"><h3>Progress per Rack / Location</h3></div><div class="table-wrap"><table><thead><tr><th>Rack</th><th>Total SKU</th><th>Counted</th><th>Progress</th></tr></thead><tbody id="rackRows"></tbody></table></div></div>
-        <div class="panel admin-only"><div class="panel-head"><h3>Qty System vs Qty Count</h3></div><div class="qty-summary"><div><span>Qty System</span><b id="systemTotal">0</b></div><div><span>Qty Count</span><b id="countTotal">0</b></div><div><span>Variance</span><b id="varianceTotal">0</b></div></div><p class="hint">Total Qty Count dihitung dari hasil counting terbaru setiap SKU.</p></div>
+
+      <!-- NAVIGATION -->
+      <nav>
+
+        <button class="nav admin-only" data-page="dashboard" type="button">
+          ▦ Dashboard
+        </button>
+
+        <button class="nav" data-page="work" type="button">
+          ▤ Data Counting
+        </button>
+
+        <button class="nav" data-page="access" type="button">
+          ◈ ACCES / Barang Temuan
+        </button>
+
+        <button class="nav admin-only" data-page="verification" type="button">
+          ✓ Verification
+        </button>
+
+        <button class="nav admin-only" data-page="masterSku" type="button">
+          ▣ Master SKU
+        </button>
+
+        <button class="nav admin-only" data-page="import" type="button">
+          ⇧ Import Excel
+        </button>
+
+        <button class="nav admin-only" data-page="users" type="button">
+          ♙ Manajemen User
+        </button>
+
+      </nav>
+
+      <!-- USER INFORMATION -->
+      <div class="side-bottom">
+        <div id="userLabel"></div>
+
+        <div id="roleLabel" class="user-chip">
+          ANGGOTA
+        </div>
+
+        <button id="logoutBtn" class="ghost full" type="button">
+          Keluar
+        </button>
       </div>
-      <div class="panel"><div class="panel-head"><h3>Progress per SKU</h3><div class="inline-filters"><select id="dashBank"><option value="">All Bank</option></select><select id="dashLevel"><option value="">All Level</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Location</th><th>SKU</th><th>Description</th><th>Bank</th><th>Bay</th><th>Level</th><th>Status</th></tr></thead><tbody id="dashboardRows"></tbody></table></div></div>
-    </section>
-    <section id="workPage" class="page hidden">
-      <div class="panel"><div class="panel-head"><div><h3>Data Counting</h3><p>Filter lokasi, kemudian input hasil fisik barang.</p></div></div>
-        <div class="filters"><select id="fBank"><option value="">All Bank</option></select><select id="fBay"><option value="">All Bay</option></select><select id="fLevel"><option value="">All Level</option></select><input id="fRack" placeholder="Cari Rack / Location"><input id="fSku" placeholder="Cari SKU / Description"><select id="fStatus"><option value="">All Status</option><option value="not_counted">Not Counted</option><option value="submitted">Submitted</option><option value="not_valid">Not Valid</option><option value="approved">Approved</option><option value="recount">Recount</option></select></div>
-        <div class="table-wrap"><table><thead><tr><th>Location</th><th>SKU</th><th>Description</th><th>Bank</th><th>Bay</th><th>Level</th><th class="admin-only">Qty System</th><th>Qty Count</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="workRows"></tbody></table></div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <header>
+        <div>
+          <div class="eyebrow admin-only" id="pageSubtitle">
+            WAREHOUSE / INVENTORY
+          </div>
+
+          <h2 id="pageTitle">Stock Opname</h2>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboardPage" class="page hidden admin-only">
+
+        <!-- DASHBOARD SUMMARY -->
+        <div class="stats">
+
+          <div class="stat">
+            <span>Total SKU</span>
+            <strong id="totalSku">0</strong>
+            <small>Item terdaftar</small>
+          </div>
+
+          <div class="stat">
+            <span>Counted</span>
+            <strong id="countedSku">0</strong>
+            <small>SKU sudah dihitung</small>
+          </div>
+
+          <div class="stat">
+            <span>Valid</span>
+            <strong id="validSku">0</strong>
+            <small>Sesuai Qty System</small>
+          </div>
+
+          <div class="stat">
+            <span>Verification</span>
+            <strong id="verifySku">0</strong>
+            <small>Perlu pemeriksaan</small>
+          </div>
+
+        </div>
+
+        <!-- COUNTING PROGRESS -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Counting Progress</h3>
+              <p>Progress berdasarkan jumlah SKU yang sudah dihitung.</p>
+            </div>
+
+            <b id="progressText">0%</b>
+          </div>
+
+          <div class="progress">
+            <i id="progressBar"></i>
+          </div>
+        </div>
+
+        <!-- RACK PROGRESS AND QTY SUMMARY -->
+        <div class="two-col">
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Progress per Rack / Location</h3>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rack</th>
+                    <th>Total SKU</th>
+                    <th>Counted</th>
+                    <th>Progress</th>
+                  </tr>
+                </thead>
+
+                <tbody id="rackRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel admin-only">
+            <div class="panel-head">
+              <h3>Qty System vs Qty Count</h3>
+            </div>
+
+            <div class="qty-summary">
+              <div>
+                <span>Qty System</span>
+                <b id="systemTotal">0</b>
+              </div>
+
+              <div>
+                <span>Qty Count</span>
+                <b id="countTotal">0</b>
+              </div>
+
+              <div>
+                <span>Variance</span>
+                <b id="varianceTotal">0</b>
+              </div>
+            </div>
+
+            <p class="hint">
+              Qty Count menggunakan hasil counting terbaru setiap SKU,
+              bukan menjumlahkan seluruh riwayat recount.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- PROGRESS PER SKU -->
+        <div class="panel sku-progress-panel">
+
+          <div class="panel-head">
+            <div>
+              <h3>Progress per SKU</h3>
+              <p>Ringkasan hasil counting seluruh SKU.</p>
+            </div>
+
+            <div class="inline-filters">
+              <select id="dashBank">
+                <option value="">All Bank</option>
+              </select>
+
+              <select id="dashLevel">
+                <option value="">All Level</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- SKU SUMMARY CARDS -->
+          <div class="stats sku-progress-stats">
+
+            <div class="stat">
+              <span>Total SKU</span>
+              <strong id="skuProgressTotal">0</strong>
+              <small>SKU terdaftar</small>
+            </div>
+
+            <div class="stat">
+              <span>SKU Selesai</span>
+              <strong id="skuProgressDone">0</strong>
+              <small>Sudah dihitung</small>
+            </div>
+
+            <div class="stat">
+              <span>Dalam Proses</span>
+              <strong id="skuProgressProcess">0</strong>
+              <small>Sudah mulai dihitung</small>
+            </div>
+
+            <div class="stat">
+              <span>Belum Dihitung</span>
+              <strong id="skuProgressPending">0</strong>
+              <small>Belum ada counting</small>
+            </div>
+
+          </div>
+
+          <!-- OVERALL SKU PROGRESS -->
+          <div class="panel sku-progress-overall">
+
+            <div class="panel-head">
+              <div>
+                <h3>Overall SKU Progress</h3>
+
+                <p
+                  id="skuProgressDescription"
+                  class="sku-progress-description">
+                  0 dari 0 SKU sudah dihitung.
+                </p>
+              </div>
+
+              <b id="skuProgressPercent">0%</b>
+            </div>
+
+            <div class="progress">
+              <i id="skuProgressBar"></i>
+            </div>
+
+            <div class="sku-progress-button">
+              <button
+  type="button"
+  id="toggleSkuDetail"
+  onclick="toggleSkuDetails()"
+  class="sku-progress-button"
+>
+  + Lihat Detail SKU
+</button>
+            </div>
+
+          </div>
+
+          <!-- SKU DETAIL -->
+          <div
+            id="skuDetailPanel"
+            class="sku-progress-detail hidden">
+
+            <div class="panel-head">
+              <div>
+                <h3>Detail Progress per SKU</h3>
+                <p>Daftar status counting masing-masing SKU.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Location</th>
+                    <th>SKU</th>
+                    <th>Description</th>
+                    <th>Bank</th>
+                    <th>Bay</th>
+                    <th>Level</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="dashboardRows"></tbody>
+              </table>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- DATA COUNTING -->
+      <section id="workPage" class="page hidden">
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Data Counting</h3>
+              <p>
+                Filter lokasi, kemudian input hasil fisik barang.
+                Jika status Recount, input kembali hasil perhitungan terbaru.
+              </p>
+            </div>
+          </div>
+
+          <div class="filters">
+            <select id="fBank">
+              <option value="">All Bank</option>
+            </select>
+
+            <select id="fBay">
+              <option value="">All Bay</option>
+            </select>
+
+            <select id="fLevel">
+              <option value="">All Level</option>
+            </select>
+
+            <input id="fRack" placeholder="Cari Rack / Location">
+            <input id="fSku" placeholder="Cari SKU / Description">
+
+            <select id="fStatus">
+              <option value="">All Status</option>
+              <option value="not_counted">Not Counted</option>
+              <option value="submitted">Submitted</option>
+              <option value="not_valid">Not Valid</option>
+              <option value="approved">Approved</option>
+              <option value="recount">Recount</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Location</th>
+                  <th>SKU</th>
+                  <th>Description</th>
+                  <th>Bank</th>
+                  <th>Bay</th>
+                  <th>Level</th>
+                  <th class="admin-only">Qty System</th>
+                  <th>Qty Count</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody id="workRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ACCES -->
+      <section id="accessPage" class="page hidden">
+
+        <div class="panel member-only">
+          <div class="panel-head">
+            <div>
+              <h3>Input ACCES / Barang Temuan</h3>
+              <p>
+                Input barang yang ditemukan di lokasi tetapi tidak
+                terdapat di dalam daftar SKU Excel Stock Opname.
+              </p>
+            </div>
+          </div>
+
+          <form id="foundForm" class="user-form">
+
+            <label for="foundSku">SKU / PART NUMBER</label>
+            <input
+              id="foundSku"
+              type="text"
+              placeholder="Masukkan SKU / Part Number"
+              required
+            >
+
+            <label for="foundLocation">LOCATION</label>
+            <input
+              id="foundLocation"
+              type="text"
+              placeholder="Masukkan lokasi barang ditemukan"
+              required
+            >
+
+            <label for="foundQty">QTY TEMUAN</label>
+            <input
+              id="foundQty"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="Masukkan Qty"
+              required
+            >
+
+            <label for="foundNote">CATATAN</label>
+            <textarea
+              id="foundNote"
+              rows="3"
+              placeholder="Masukkan catatan tambahan (opsional)">
+            </textarea>
+
+            <button id="foundSubmitBtn" type="submit" class="primary">
+              + Simpan Barang Temuan
+            </button>
+
+            <div id="foundMsg" class="message" role="status"></div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Riwayat ACCES / Barang Temuan</h3>
+              <p>
+                Daftar barang temuan yang telah diinput.
+                Waktu input ditampilkan menggunakan waktu WIB.
+              </p>
+            </div>
+
+            <div class="inline-filters">
+              <button id="exportFoundBtn" class="primary admin-only" type="button">
+                ↓ Export Excel ACCES
+              </button>
+
+              <button id="reloadFoundBtn" type="button" class="action">
+                ↻ Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="filters admin-only">
+            <input
+              id="foundSearch"
+              type="text"
+              placeholder="Cari SKU, lokasi, catatan, atau nama anggota...">
+          </div>
+
+          <p id="foundInfo" class="hint">
+            Memuat data barang temuan...
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SKU / PART NUMBER</th>
+                  <th>DESCRIPTION</th>
+                  <th>LOCATION</th>
+                  <th>QTY TEMUAN</th>
+                  <th>CATATAN</th>
+                  <th class="admin-only">INPUT OLEH</th>
+                  <th>WAKTU INPUT</th>
+                  <th class="admin-only">AKSI</th>
+                </tr>
+              </thead>
+
+              <tbody id="foundRows">
+                <tr>
+                  <td colspan="8">Belum ada data barang temuan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- VERIFICATION -->
+      <section id="verificationPage" class="page hidden admin-only">
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Verification Queue</h3>
+              <p>
+                Periksa perbedaan Qty System dan Qty Count terbaru.
+                Hasil recount sebelumnya tetap disimpan sebagai riwayat.
+                Export hasil counting anggota ke Excel.
+              </p>
+            </div>
+
+            <div class="inline-filters">
+              <button id="exportBtn" class="primary" type="button">
+                ↓ Export Excel
+              </button>
+
+              <select id="verifyFilter">
+                <option value="">All Status</option>
+                <option value="not_valid">Not Valid</option>
+                <option value="submitted">Submitted</option>
+                <option value="under_verification">Under Verification</option>
+                <option value="recount">Recount</option>
+                <option value="approved">Approved</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Location</th>
+                  <th>SKU</th>
+                  <th>Qty System</th>
+                  <th>Qty Count</th>
+                  <th>Variance</th>
+                  <th>Status</th>
+                  <th>Admin Note</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody id="verifyRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- MASTER SKU -->
+      <section id="masterSkuPage" class="page hidden admin-only">
+
+        <!-- PETUNJUK -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Master SKU</h3>
+              <p>
+                Database pusat SKU dan Description untuk ACCES
+                serta kebutuhan Stock Opname.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <b>Perhatian:</b>
+            Upload Master SKU hanya menambahkan SKU baru.
+            SKU yang sudah terdaftar tidak akan dibuat duplikat
+            atau menimpa deskripsi lama.
+            Data counting, Qty System, dan ACCES tidak dihapus.
+          </div>
+        </div>
+
+        <!-- FORM UPLOAD -->
+        <div class="panel">
+
+          <div class="panel-head">
+            <div>
+              <h3>Upload Excel Master SKU</h3>
+              <p>
+                Pilih file Excel untuk menambahkan SKU baru.
+              </p>
+            </div>
+          </div>
+
+          <div class="upload">
+
+            <input
+              type="file"
+              id="masterSkuFile"
+              accept=".xlsx,.xls,.csv">
+
+            <button id="previewMasterSkuBtn" class="action" type="button">
+              Preview Data
+            </button>
+
+            <button
+              id="importMasterSkuBtn"
+              class="primary"
+              type="button"
+              disabled>
+              ⇧ Upload Master SKU
+            </button>
+
+          </div>
+
+          <div id="masterSkuMsg" class="message" role="status"></div>
+
+          <div class="callout">
+            <b>Format Excel yang disarankan:</b>
+            <br>
+            Kolom pertama: SKU / PART NUMBER
+            <br>
+            Kolom kedua: DESCRIPTION
+            <br><br>
+            Pastikan kolom SKU / PART NUMBER menggunakan format
+            <b>Text</b> di Excel agar angka nol di depan dan nomor
+            panjang tidak berubah.
+          </div>
+
+        </div>
+
+        <!-- PREVIEW MASTER SKU -->
+        <div class="panel">
+
+          <div class="panel-head">
+            <div>
+              <h3>Preview Master SKU</h3>
+              <p>Periksa data sebelum dikirim ke database.</p>
+            </div>
+
+            <div class="inline-filters">
+              <span id="masterSkuPreviewInfo" class="hint">
+                Belum ada file yang dipilih.
+              </span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>NO</th>
+                  <th>SKU / PART NUMBER</th>
+                  <th>DESCRIPTION</th>
+                </tr>
+              </thead>
+
+              <tbody id="masterSkuPreviewRows">
+                <tr>
+                  <td colspan="3">
+                    Pilih file Excel kemudian klik Preview Data.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- DAFTAR MASTER SKU -->
+        <div class="panel">
+
+          <div class="master-sku-summary">
+            <div>
+              <h3>Daftar Master SKU Tersimpan</h3>
+              <p class="hint">
+                Daftar SKU yang sudah tersimpan di database Supabase.
+              </p>
+            </div>
+
+            <strong id="masterSkuTotal" class="master-sku-count">
+              0 SKU
+            </strong>
+          </div>
+
+          <input
+            type="search"
+            id="searchMasterSku"
+            class="master-sku-search"
+            placeholder="Cari SKU / Part Number atau Description..."
+            autocomplete="off">
+
+          <div class="table-wrap master-sku-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>NO</th>
+                  <th>SKU / PART NUMBER</th>
+                  <th>DESCRIPTION</th>
+                  <th>WAKTU INPUT</th>
+                </tr>
+              </thead>
+
+              <tbody id="masterSkuRows">
+                <tr>
+                  <td colspan="4" class="master-sku-empty">
+                    Memuat Master SKU...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- IMPORT EXCEL -->
+      <section id="importPage" class="page hidden admin-only">
+
+        <div class="panel import-panel">
+          <h3>Import Data Excel Stock Opname</h3>
+
+          <p>
+            Upload file .xlsx sesuai format SAMPLE SO.
+            Import digunakan untuk memperbarui daftar lokasi,
+            SKU, Description, dan Qty System Stock Opname.
+          </p>
+
+          <div class="upload">
+            <input type="file" id="excelFile" accept=".xlsx,.xls">
+
+            <button id="importBtn" class="primary" type="button">
+              Import Excel
+            </button>
+          </div>
+
+          <div id="importMsg" class="message"></div>
+
+          <div class="callout">
+            Kolom wajib: LOCATION, PART_NO, DESCRIPTION,
+            QTY SYSTEM, Bank, Bay, level.
+            Data counting yang sudah ada tidak otomatis dihapus.
+          </div>
+        </div>
+
+      </section>
+
+      <!-- MANAJEMEN USER -->
+      <section id="usersPage" class="page hidden admin-only">
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Tambah User</h3>
+              <p>Buat akun baru untuk Admin atau Anggota.</p>
+            </div>
+          </div>
+
+          <form id="userForm" class="user-form">
+
+            <label for="newUsername">USER NAME</label>
+            <input
+              id="newUsername"
+              type="text"
+              minlength="3"
+              maxlength="30"
+              placeholder="Masukkan username"
+              autocomplete="off"
+              required>
+
+            <small class="hint">
+              Username 3-30 karakter. Gunakan huruf, angka,
+              titik, garis bawah, atau strip.
+            </small>
+
+            <label for="newPassword">PASSWORD</label>
+            <input
+              id="newPassword"
+              type="password"
+              minlength="6"
+              placeholder="Masukkan password"
+              autocomplete="new-password"
+              required>
+
+            <small class="hint">Password minimal 6 karakter.</small>
+
+            <label for="newRole">PILIH ROLE</label>
+            <select id="newRole" required>
+              <option value="admin">Admin</option>
+              <option value="member">Anggota</option>
+            </select>
+
+            <button id="createUserBtn" type="submit" class="primary">
+              + Buat Akun
+            </button>
+
+            <div id="userMsg" class="message" role="status"></div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Daftar User</h3>
+              <p>Daftar seluruh akun yang terdaftar di Stock Opname.</p>
+            </div>
+
+            <button id="reloadUsersBtn" type="button" class="action">
+              ↻ Refresh
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>USER NAME</th>
+                  <th>NAMA</th>
+                  <th>ROLE</th>
+                  <th>DIBUAT</th>
+                </tr>
+              </thead>
+
+              <tbody id="userRows">
+                <tr>
+                  <td colspan="4">Memuat data user...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- COUNT DIALOG -->
+  <dialog id="countDialog">
+    <form method="dialog" id="countForm">
+
+      <div class="dialog-head">
+        <h3>Input Qty Count</h3>
+
+        <button class="x" value="cancel" type="submit">×</button>
       </div>
-    </section>
-    <section id="verificationPage" class="page hidden admin-only"><div class="panel"><div class="panel-head"><div><h3>Verification Queue</h3><p>Periksa perbedaan Qty System dan Qty Count.</p></div><select id="verifyFilter"><option value="">All Status</option><option value="not_valid">Not Valid</option><option value="submitted">Submitted</option><option value="under_verification">Under Verification</option><option value="recount">Recount</option><option value="approved">Approved</option></select></div><div class="table-wrap"><table><thead><tr><th>Member</th><th>Location</th><th>SKU</th><th>Qty System</th><th>Qty Count</th><th>Variance</th><th>Status</th><th>Admin Note</th><th>Aksi</th></tr></thead><tbody id="verifyRows"></tbody></table></div></div></section>
-    <section id="importPage" class="page hidden admin-only"><div class="panel import-panel"><h3>Import Data Excel</h3><p>Upload file .xlsx sesuai format SAMPLE SO. Import akan memperbarui daftar SKU dan Qty System.</p><div class="upload"><input type="file" id="excelFile" accept=".xlsx,.xls"><button id="importBtn" class="primary">Import Excel</button></div><div id="importMsg" class="message"></div><div class="callout">Kolom wajib: LOCATION, PART_NO, DESCRIPTION, QTY SYSTEM, Bank, Bay, level. Data counting yang sudah ada tidak otomatis dihapus.</div></div></section>
-  </main>
-</div>
-<dialog id="countDialog"><form method="dialog" id="countForm"><div class="dialog-head"><h3>Input Qty Count</h3><button class="x" value="cancel">×</button></div><p id="countItem" class="muted"></p><label>Qty Count Aktual</label><input id="qtyInput" type="number" min="0" step="any" required><label>Catatan (opsional)</label><textarea id="countNote" rows="3" placeholder="Contoh: barang rusak / lokasi kosong"></textarea><input type="hidden" id="countItemId"><div class="dialog-actions"><button class="ghost" value="cancel">Batal</button><button id="saveCount" class="primary" value="default">Submit Counting</button></div></form></dialog>
-<div id="toast" class="toast"></div><script src="app.js"></script>
-</body></html>
+
+      <p id="countItem" class="muted"></p>
+
+      <label for="qtyInput">Qty Count Aktual</label>
+
+      <input
+        id="qtyInput"
+        type="number"
+        min="0"
+        step="any"
+        required>
+
+      <label for="countNote">Catatan (opsional)</label>
+
+      <textarea
+        id="countNote"
+        rows="3"
+        placeholder="Contoh: barang rusak / lokasi kosong">
+      </textarea>
+
+      <input type="hidden" id="countItemId">
+
+      <div class="dialog-actions">
+        <button class="ghost" value="cancel" type="submit">Batal</button>
+
+        <button
+          id="saveCount"
+          class="primary"
+          value="default"
+          type="submit">
+          Submit Counting
+        </button>
+      </div>
+
+    </form>
+  </dialog>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- MASTER SKU SEARCH -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const search = document.getElementById('searchMasterSku');
+
+      if (search) {
+        search.addEventListener('input', function () {
+          if (typeof window.renderMasterSkuList === 'function') {
+            window.renderMasterSkuList();
+          }
+        });
+      }
+    });
+  </script>
+
+  <!-- LIBRARY CHECK -->
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+
+      if (!window.supabase) {
+        console.error('Supabase library gagal dimuat.');
+
+        const msg = document.getElementById('loginMsg');
+
+        if (msg) {
+          msg.textContent =
+            'Gagal memuat library Supabase. Periksa koneksi internet atau CDN.';
+        }
+
+        return;
+      }
+
+      if (!window.XLSX) {
+        console.warn(
+          'Library Excel belum tersedia. Fitur Import dan Export Excel tidak dapat digunakan.'
+        );
+      }
+
+      console.log('Supabase library berhasil dimuat.');
+
+      console.log(
+        'XLSX library:',
+        window.XLSX ? 'Ready' : 'Not Ready'
+      );
+
+    });
+  </script>
+
+  <!-- APPLICATION SCRIPT -->
+  <script src="./app.js"></script>
+
+</body>
+</html>
